@@ -1,0 +1,8 @@
+[
+  {
+    "directory": "/Users/m/prg/school/FEKT/2026-l/programovani/VUT_PC1T_Projekt_Letni/build",
+    "command": "c++ -Iprojekt.p -I. -I.. -I/opt/homebrew/Cellar/raylib/6.0/include -fdiagnostics-color=always -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -Wall -Winvalid-pch -O3 -MD -MQ projekt.p/main.cpp.o -MF projekt.p/main.cpp.o.d -o projekt.p/main.cpp.o -c ../main.cpp",
+    "file": "../main.cpp",
+    "output": "projekt.p/main.cpp.o"
+  }
+]
