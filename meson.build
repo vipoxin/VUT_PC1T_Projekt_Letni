@@ -7,11 +7,11 @@ project(
 
 sources = []
 subdir('src')
-raylib = dependency('raylib')
+gmp = dependency('gmp')
 executable(
         'projekt',
         'main.cpp',
         sources,
-        dependencies: [raylib],
+        dependencies: [gmp],
 )
 meson.add_postconf_script('mv', 'compile_commands.json', meson.project_source_root())
