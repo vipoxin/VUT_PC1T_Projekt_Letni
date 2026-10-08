@@ -9,9 +9,18 @@ all of the packages above are availible in MacOS via [Brew](brew.sh) and on Linu
 ```sh
 meson
 ninja
-gmp #also called gmplib
+gmp
 ```
 - [Meson/Ninja](https://mesonbuild.com/Getting-meson.html)
 - [GMP](https://gmplib.org/#DOWNLOAD)
 ## Windows
 //TODO - via https://mesonbuild.com/Wrap-dependency-system-manual.html
+
+
+# Building release
+- `meson setup build --buildtype=release`
+- if meson throws no errors, proceeed with next action, otherwise check if libraries, C++ compiler, linker etc... are present, meson errors are usually very obvious about the shortcoming.
+- `cd build && meson compile`
+
+# Run release (after building)
+- `./projekt`
