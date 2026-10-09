@@ -14,7 +14,23 @@ gmp
 - [Meson/Ninja](https://mesonbuild.com/Getting-meson.html)
 - [GMP](https://gmplib.org/#DOWNLOAD)
 ## Windows
-//TODO - via https://mesonbuild.com/Wrap-dependency-system-manual.html
+### Gui installation steps
+- You should have already installed Visual Studio (Community edition is enough)
+- Install Meson and Ninja
+  -  Navigate to [Meson's release page](https://github.com/mesonbuild/meson/releases)
+  -  Download `.msi` installer below the latest release, eg. `meson-{VERSION}-64.msi`
+  -  Installer should appear, if Windows Defender complains, dismiss it, Meson is FREE SOFTWARE, free to audit by anyone including YOU
+  -  Proceed with installation without changing the defaults (It should not be an issue if you do, but we cannot guarantee it will work as expected)
+  -  Accept the UAC prompt, needed for adding Meson to the PATH and for `Program Files` access.
+  - Here is a video demonstrating steps above
+
+https://github.com/user-attachments/assets/f68cd8ff-3351-4e40-a092-9b24bf820835
+
+  - verify the installation succeeded by opening terminal and typing `meson` _ENTER_ `ninja`, both commnds should return an error, that is expected.
+
+
+
+
 
 
 # Building release
