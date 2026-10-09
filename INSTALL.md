@@ -14,7 +14,7 @@ gmp
 - [Meson/Ninja](https://mesonbuild.com/Getting-meson.html)
 - [GMP](https://gmplib.org/#DOWNLOAD)
 ## Windows
-### Gui installation steps
+### Installation steps.
 - You should have already installed Visual Studio (Community edition is enough).
 - Install Meson and Ninja.
   -  Navigate to [Meson's release page](https://github.com/mesonbuild/meson/releases)
@@ -26,6 +26,7 @@ gmp
   - verify the installation succeeded by opening terminal and typing `meson` _ENTER_ `ninja`, both commnds should return an error, that is expected.
 
 https://github.com/user-attachments/assets/f68cd8ff-3351-4e40-a092-9b24bf820835
+
 
 
 
