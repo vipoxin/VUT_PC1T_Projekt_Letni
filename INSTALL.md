@@ -18,7 +18,7 @@ gmp
 - You should have already installed Visual Studio (Community edition is enough).
 - Install Meson and Ninja.
   -  Navigate to [Meson's release page](https://github.com/mesonbuild/meson/releases)
-  -  Download `.msi` installer below the latest release, eg. `meson-{VERSION}-64.msi` it packs both programs.
+  -  Download and run `.msi` installer below the (latest release, eg. `meson-{VERSION}-64.msi`), it packs both programs.
   -  Installer should appear, if Windows Defender complains, dismiss it, Meson's code is open, free to audit by anyone including **YOU**.
   -  Proceed with installation without changing the defaults (It should not be an issue if you do, but we cannot guarantee it will work as expected).
   -  Accept the UAC prompt, needed for adding Meson to the `PATH` and for `Program Files` access.
