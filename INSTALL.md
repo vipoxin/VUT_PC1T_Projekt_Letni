@@ -22,8 +22,7 @@ gmp
   -  Installer should appear, if Windows Defender complains, dismiss it, Meson's code is open, free to audit by anyone including **YOU**.
   -  Proceed with installation without changing the defaults (It should not be an issue if you do, but we cannot guarantee it will work as expected).
   -  Accept the UAC prompt, needed for adding Meson to the `PATH` and for `Program Files` access.
-  - Here is a video demonstrating steps above.
-  - verify the installation succeeded by opening terminal and typing `meson` _ENTER_ `ninja`, both commnds should return an error, that is expected.
+  -  Verify the installation succeeded by opening terminal and typing `meson` _ENTER_ `ninja`, both commnds should return an error, that is expected.
 
 https://github.com/user-attachments/assets/f68cd8ff-3351-4e40-a092-9b24bf820835
 
