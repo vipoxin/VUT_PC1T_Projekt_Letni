@@ -1,8 +1,9 @@
 project(
         'PC1T-Projekt-12',
-        ['cpp'],
+        ['c', 'cpp'],
         version: run_command('git', 'rev-parse', '--short', 'HEAD').stdout().strip(),
         subproject_dir: 'deps',
+        default_options: ['c_std=c11', 'cpp_std=c++26'],
 )
 
 sources = []
