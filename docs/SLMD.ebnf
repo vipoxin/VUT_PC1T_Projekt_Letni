@@ -1,0 +1,20 @@
+(*Small Lisp Math Dialect {SLMD}*)
+letter = "A-Z"|"a-z" ;
+spacers = "_";
+
+
+nzdigit =  "1-9" ;
+zero= "0";
+digit=nzdigit| zero;
+
+simple_operation = "+" | "-" | "*" | "/";
+
+function_name = simple_operation|(letter,[spacers],{digit| letter| spacers});
+
+expr_name = (letter,[spacers],{digit| letter| spacers});
+
+number = ["-" | "+"], {digit}, (["."], digit, {digit}), [("e"|"E"), ["+"| "-"], digit, {digit}];
+
+expression = ["'"],(number | expr_name | ( "(" , function_name, {" ", (expression)}, ")"));
+
+grammar = [expression],{"\n",expression};
