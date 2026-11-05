@@ -7,7 +7,6 @@ using namespace std;
 
 int main() {
 	int znak;
-	int kapacita = 1;
 	int hodnota = 0;
 	int* i = &hodnota;
 	char* pomocny;
@@ -18,20 +17,25 @@ int main() {
 	while ((znak = getchar()) != '\n' && znak != EOF) {
 
 
+
+		pomocny = (char*)realloc(text, k * sizeof(char));//realloc pridava vzdy jeden bajty mame jiny ukazatel protože by se prepsala prvni byt
+		k++;
+		if (pomocny == 0) {						//vraci kdyz nebude pridelen blok z pameti
+			printf("Moc druhy vstup");
+			return 1;
+		}
+		text = pomocny; //nahrajeme ukazatel z promocny do textu
+		text[*i] = znak;
+		(*i)++;
 		
-			pomocny = (char*)realloc(text, k * sizeof(char));//realloc pridava vzdy jeden bajty mame jiny ukazatel protože by se prepsala prvni byt
-			k++;
-			if (pomocny == 0) {						//vraci kdyz nebude pridelen blok z pameti
-				printf("Moc druhy vstup");
-				return 1;
+		if (znak == '\b') {//backspace problem posunem index o jedno zpet.
+			*i--;
 			}
-			text = pomocny; //nahrajeme ukazatel z promocny do textu
-			text[*i] = znak;
-			(*i)++;
 	}
-	text[*i] = '\0';
+	//text[*i] = '\0';
 	int j = 0;
 	for (j;j < *i;j++) {
 		printf("%c", text[j]);
 		}
 	}
+
