@@ -5,3 +5,4 @@ UseTab: Never
 AllowShortFunctionsOnASingleLine: Empty
 AlignConsecutiveDeclarations: AcrossEmptyLines
 BreakBeforeBraces: Linux
+ColumnLimit: 200
