@@ -63,12 +63,17 @@ double exp1(double x) {
 
 	return v;
 }
-int f(int b) {
-	int v = 1;
-	for (int i = 1;i <= b;i++) {
-		v *= i;
+double f(int b) {
+	if (b > 0) {
+
+		double v = 1;
+
+		for (int i = 1; i <= b; i++) {
+			v *= i;
+		}
+
+		return v;
 	}
-	return v;
 }
 
 
