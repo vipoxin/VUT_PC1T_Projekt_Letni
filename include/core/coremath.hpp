@@ -20,6 +20,19 @@ double* e= &nula1;
 
 
 using namespace std;
+int mod(int a,int b) {
+	if (b <= 0) return 0;
+
+	while (a < 0) {
+		a += b;
+	}
+
+	while (a >= b) {
+		a -= b;
+	}
+
+	return a;
+}
 double abs1(double a) {
 	if (a < 0) {
 		return -a;
@@ -141,7 +154,7 @@ double mocnina(double a, double b) {
 	if (a == 0 && b == 0) {
 		return 1;
 	}
-
+	return NAN1;
 }
 
 
@@ -240,14 +253,23 @@ double tangens(double a) {
 
 	return c / d;
 }
-double odmocnina(double a,double b) {
-	if (a < 0 || b==0) return NAN1;
-	
-	double x = a;
-	for (int i = 0;i < 30;i++) {
+double odmocnina(double a, double b) {
+	if (b <= 0) return NAN1;
 
-		x = (1.0 / b) * ((x * (b - 1)) + (a / mocnina(x, (b - 1))));
-	} return x;
+	if (a == 0) return 0;
+
+	if (a < 0) {
+		if (b != (int)b || mod((int)b, 2) == 0) return NAN1;
+		return -odmocnina(-a, b);
+	}
+
+	double x = a;
+
+	for (int i = 0; i < 30; i++) {
+		x = (1.0 / b) * ((x * (b - 1)) + (a / mocnina(x, b - 1)));
+	}
+
+	return x;
 }
 double arctg(double a) {
 	double vysledek = 0;
@@ -364,12 +386,14 @@ void komplexnialonasobeni(struct komplexni u, struct komplexni v, struct komplex
 void komplexnialodeleni(struct komplexni u, struct komplexni v, struct komplexni* w) {
 	double jmenovatel = (v.real * v.real) + (v.imag * v.imag);
 
-	if (jmenovatel == 0) {
-		return;
+	if (jmenovatel != 0) {
+		w->real = ((u.real * v.real) + (u.imag * v.imag)) / jmenovatel;
+		w->imag = ((u.imag * v.real) - (u.real * v.imag)) / jmenovatel;
 	}
-
-	w->real = ((u.real * v.real) + (u.imag * v.imag)) / jmenovatel;
-	w->imag = ((u.imag * v.real) - (u.real * v.imag)) / jmenovatel;
+	else {
+		w->real = NAN1;
+		w->imag = NAN1;
+	}
 }
 
 struct goniometricky {
