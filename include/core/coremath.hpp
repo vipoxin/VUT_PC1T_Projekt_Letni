@@ -6,13 +6,15 @@ struct komplexni {
 	double real;
 	double imag;
 };
+double nula = 0.0;
+double NAN1 = nula / nula;
 double x1hodnota = 0;
 double x2hodnota = 0;
 double* x1 = &x1hodnota;
 double* x2 = &x2hodnota;
 
-double nula1 = 0;
-double nula = 0;
+double nula1 = 0.0;
+
 double* pi = &nula;
 double* e= &nula1;
 
@@ -25,10 +27,17 @@ double abs1(double a) {
 	return a;
 }
 double fmod1(double a, double b) {
-	double v = 0;
-	for (int i = 0;i * b <= a;i++) {
-		v = a - (i * b);
-	}return v;
+	if (b <= 0) return 0;
+
+	while (a < 0) {
+		a += b;
+	}
+
+	while (a >= b) {
+		a -= b;
+	}
+
+	return a;
 }
 double celomocneni(double a, int b) {
 	double v = 1;
@@ -51,18 +60,41 @@ double celomocneni(double a, int b) {
 	return v;
 }
 double ln(double a) {
-	double v = 0;
+	if (a <= 0) return NAN1;
 
-	for (int i = 0;i < 30;i++) {
-		v += 1.0 / (2 * i + 1) * celomocneni((a - 1) / (a + 1), (2 * i + 1));
+	const double LN2 = 0.6931471805599453; // konstanta pro zlepseni ln(2)
+	double k = 0;
+
+	while (a > 1.5) {
+		a /= 2;
+		k++;
 	}
-	return 2 * v;
+
+	while (a < 0.75) {
+		a *= 2;
+		k--;
+	}
+
+	double z = (a - 1) / (a + 1);
+	double v = 0;
+	double clen = z;
+
+	for (int i = 0; i < 100; i++) {
+		v += clen / (2 * i + 1);
+		clen *= z * z;
+	}
+
+	return 2 * v + k * LN2;
 }
 double exp1(double x) {
+	if (x < 0) {
+		return 1 / exp1(-x);
+	}
+
 	double v = 0;
 	double clen = 1;
 
-	for (int i = 0; i < 30; i++) {
+	for (int i = 0; i < 60; i++) {
 		v += clen;
 		clen *= x / (i + 1);
 	}
@@ -70,7 +102,7 @@ double exp1(double x) {
 	return v;
 }
 double f(int b) {
-	if (b > 0) {
+	if (b >= 0) {
 
 		double v = 1;
 
@@ -79,14 +111,14 @@ double f(int b) {
 		}
 
 		return v;
-	}
+	}return NAN1;
 }
 
 
 
 void e1() {
 	double v = 1;
-	for (int i = 1;i <= 20;i++) {
+	for (int i = 1;i <= 100;i++) {
 		v += 1.0 / f(i);
 	}
 	*e = v;
@@ -94,7 +126,7 @@ void e1() {
 }
 
 double mocnina(double a, double b) {
-	if (a > 0) {
+	if (a > 0 ) {
 		return exp1(b * ln(a));
 	}
 
@@ -120,7 +152,7 @@ void pi1() {
 	double a = 0;
 	double b = 0;
 
-	for (int i = 0; i < 20; i++) {
+	for (int i = 0; i < 100; i++) {
 		double znamenko = (i % 2 == 0) ? 1.0 : -1.0;
 
 		a += znamenko /
@@ -136,13 +168,13 @@ double log10(double a) {
 	if (a > 0) {
 		double v = ln(a) / ln(10);
 		return v;
-	}return -1255551566116515164;
+	}return NAN1;
 }
-double logx(double a,double b) {
-	if (a > 0) {
-		double v = ln(b) / ln(a);
-		return v;
-	}return -1255551566116515164;
+double logx(double a, double b) {
+	if (a > 0 && b > 0 && b != 1) {
+		return ln(a) / ln(b);
+	}
+	return NAN1;
 }
 double plus(double a, double b)
 {
@@ -161,13 +193,12 @@ double deleno(double a, double b) {
 	if (b != 0) {
 		return a / b;
 	}
-	else return 0;
+	else return NAN1;
 
 
 }
 double sinus(double a) {
-	double k = a / (2 * (*pi));
-	a -= k * (2 * (*pi));
+	a = fmod1(a, 2 * (*pi));
 
 	double v = 0;
 	double clen = a;
@@ -176,7 +207,7 @@ double sinus(double a) {
 		v += clen;
 		clen *= -a * a / ((2 * i + 2) * (2 * i + 3));
 	}
-
+	if (abs1(v) < 1e-10) return 0.0;
 	return v;
 }double cosinus(double a) {
 	a = fmod1(a, 2 * (*pi));
@@ -200,7 +231,7 @@ double tangens(double a) {
 	double d = cosinus(a);
 
 	if (abs1(d) < 1e-10) {
-		return -122566;
+		return NAN1;
 	}
 
 	if (abs1(c) < 1e-10) {
@@ -210,7 +241,8 @@ double tangens(double a) {
 	return c / d;
 }
 double odmocnina(double a,double b) {
-
+	if (a < 0 || b==0) return NAN1;
+	
 	double x = a;
 	for (int i = 0;i < 30;i++) {
 
@@ -223,7 +255,7 @@ double arctg(double a) {
 
 	if (a > 1) {
 		a = 1 / a;
-		znamenko = 1;
+		znamenko = -1;
 		vysledek = (*pi) / 2;
 	}
 	else if (a < -1) {
@@ -246,33 +278,51 @@ double arctg(double a) {
 double arcsin(double x) {
 	if (x == 1) return (*pi) / 2;
 	if (x == -1) return -(*pi) / 2;
-	if (abs1(x) > 1) return 0; // chyba
+	if (abs1(x) > 1) return NAN1; // chyba
 	return arctg(x / odmocnina(1 - mocnina(x, 2), 2));
 }
 	double arccos(double x) {
-		if (abs1(x) > 1) return 0; // chyba
+		if (abs1(x) > 1) return NAN1; // chyba
 		return (*pi) / 2 - arcsin(x);
 	}
 
 
-double kvadratickarovnice(double a, double b, double c) {
-	
+	double kvadratickarovnice(double a, double b, double c) {
 
-	double D = mocnina(b, 2) - (4 * a * c);
-		if(D>0){
-			*x1 = ((b * (-1)) + odmocnina(D, 2)) / (2 * a);
-			*x2 = ((b * (-1)) - odmocnina(D, 2)) / (2 * a);
-			return 1;
-		}if (D == 0) {
-			*x1 = ((b * (-1)) / (2 * a));
-			*x2 = ((b * (-1)) / (2 * a));
-		}if (D < 0) {
-			*x1 = -b;
-			*x2 = abs1(D);
-			return 2;
-
+		if (a == 0) {
+			return -1; // Není kvadratická rovnice
 		}
-}
+
+		double D = mocnina(b, 2) - (4 * a * c);
+
+		// Ošetření nepřesnosti výpočtu diskriminantu
+		double tolerance = 1e-12 * (b * b + abs1(4 * a * c));
+
+		if (abs1(D) <= tolerance) {
+			D = 0;
+		}
+
+		if (D > 0) {
+			*x1 = (-b + odmocnina(D, 2)) / (2 * a);
+			*x2 = (-b - odmocnina(D, 2)) / (2 * a);
+			return 1;
+		}
+
+		if (D == 0) {
+			*x1 = -b / (2 * a);
+			*x2 = *x1;
+			return 0;
+		}
+
+		if (D < 0) {
+			*x1 = -b / (2 * a);
+			*x2 = odmocnina(abs1(D), 2) / abs1(2 * a);
+			return 2;
+		}
+
+		return -1;
+	} 
+
 double ctof(double a) {
 	return (9.0 / 5.0) * a + 32;
 }
@@ -408,83 +458,57 @@ void goniodeleni(struct goniometricky u,
 	w->r = u.r / v.r;
 	w->phi = u.phi - v.phi;
 }
+
+
 int main()
 {
 	pi1();
 	e1();
+	double a = NAN1;
+	double b = a + 10;
 
-	double a = (*pi);
+	printf("%d\n", b != b);
 
-	printf("========== MATEMATICKE FUNKCE ==========\n");
+	printf("\n========== TESTOVANI CHYBOVYCH STAVU ==========\n");
 
-	printf("\n--- GONIOMETRICKE FUNKCE ---");
-	printf("\nsin(pi) = %.10lf", sinus(a));
-	printf("\ncos(pi) = %.10lf", cosinus(a));
-	printf("\ntg(pi) = %.10lf", tangens(a));
+	printf("\n--- DELENI NULOU ---\n");
+	printf("1 / 0 = %.12f\n", deleno(1, 0));
+	printf("0 / 0 = %.12f\n", deleno(0, 0));
+	printf("-5 / 0 = %.12f\n", deleno(-5, 0));
 
-	printf("\n\n--- KONSTANTY ---");
-	printf("\npi = %.10lf", *pi);
-	printf("\ne = %.10lf", *e);
+	printf("\n--- LOGARITMY ---\n");
+	printf("ln(0) = %.12f\n", ln(0));
+	printf("ln(-1) = %.12f\n", ln(-1));
+	printf("logx(10, 1) = %.12f\n", logx(10, 1));
+	printf("logx(-10, 2) = %.12f\n", logx(-10, 2));
+	printf("logx(10, -2) = %.12f\n", logx(10, -2));
 
-	printf("\n\n--- EXPONENCIALNI A LOGARITMICKE FUNKCE ---");
-	printf("\ne^x = %.10lf", exp1(a));
-	printf("\nln(x) = %.10lf", ln(a));
-	printf("\nx^y = %.10lf", mocnina(a + 1, a));
-	printf("\nlog10(10) = %.10lf", log10(10));
-	printf("\nlog2(4) = %.10lf", logx(2, 4));
+	printf("\n--- ODMOCNINY ---\n");
+	printf("sqrt(-4) = %.12f\n", odmocnina(-4, 2));
+	printf("sqrt(-100) = %.12f\n", odmocnina(-100, 2));
+	printf("cbrt(-27) = %.12f\n", odmocnina(-27, 3));
+	printf("4th root of -16 = %.12f\n", odmocnina(-16, 4));
+	printf("0th root of 16 = %.12f\n", odmocnina(16, 0));
 
-	printf("\n\n--- FAKTORIAL ---");
-	printf("\n100! = %.10lf", f(100));
+	printf("\n--- INVERZNI GONIOMETRICKE FUNKCE ---\n");
+	printf("arcsin(1.1) = %.12f\n", arcsin(1.1));
+	printf("arcsin(-1.1) = %.12f\n", arcsin(-1.1));
+	printf("arccos(1.1) = %.12f\n", arccos(1.1));
+	printf("arccos(-1.1) = %.12f\n", arccos(-1.1));
 
-	printf("\n\n--- ODMOCNINY ---");
-	printf("\n3. odmocnina z 27 = %.10lf", odmocnina(27, 3));
+	printf("\n--- KVADRATICKE ROVNICE ---\n");
 
-	printf("\n\n--- INVERZNI GONIOMETRICKE FUNKCE ---");
-	printf("\narctg(1) = %.10lf", arctg(1));
-	printf("\narcsin(0.5) = %.10lf", arcsin(0.5));
-	printf("\narccos(0.5) = %.10lf", arccos(0.5));
+	printf("0x^2 + 2x + 1 = 0\n");
+	printf("Stav: %.0f\n", kvadratickarovnice(0, 2, 1));
 
-	printf("\n\n--- KVADRATICKE ROVNICE ---");
+	printf("0x^2 + 0x + 0 = 0\n");
+	printf("Stav: %.0f\n", kvadratickarovnice(0, 0, 0));
 
-	if (kvadratickarovnice(1, 2, 5) == 1) {
-		printf("\nKoreny: %.10lf, %.10lf", *x1, *x2);
-	}
+	printf("\n--- FAKTORIAL ---\n");
+	printf("-1! = %.12f\n", f(-1));
+	printf("-5! = %.12f\n", f(-5));
 
-	if (kvadratickarovnice(1, 2, 5) == 2) {
-		printf("\nKoreny: %.10lf + %.10lfi, %.10lf - %.10lfi",
-			*x1, *x2, *x1, *x2);
-	}
-
-	printf("\n\n--- PREVODY TEPLOT ---");
-	printf("\n100 C -> F: %.2f", ctof(100));
-	printf("\n32 F -> C: %.2f", ftoc(32));
-	printf("\n32 F -> K: %.2f", ftok(32));
-	printf("\n273.15 K -> F: %.2f", ktof(273.15));
-	printf("\n0 C -> K: %.2f", ctok(0));
-	printf("\n273.15 K -> C: %.2f", ktoc(273.15));
-
-	printf("\n\n--- KOMPLEXNI CISLA ---");
-
-	struct komplexni u = { 2, 3 };
-	struct komplexni v = { 4, 5 };
-	struct komplexni w;
-
-	printf("\nPrvni cislo: %.2lf + %.2lfi", u.real, u.imag);
-	printf("\nDruhe cislo: %.2lf + %.2lfi", v.real, v.imag);
-
-	komplexnialscitani(u, v, &w);
-	printf("\n\nScitani: %.2lf + %.2lfi", w.real, w.imag);
-
-	komplexnialodecitani(u, v, &w);
-	printf("\nOdecteni: %.2lf + %.2lfi", w.real, w.imag);
-
-	komplexnialonasobeni(u, v, &w);
-	printf("\nNasobeni: %.2lf + %.2lfi", w.real, w.imag);
-
-	komplexnialodeleni(u, v, &w);
-	printf("\nDeleni: %.2lf + %.2lfi", w.real, w.imag);
-
-	printf("\n\n========================================\n");
+	printf("\n========== KONEC TESTOVANI CHYBOVYCH STAVU ==========\n");
 
 	return 0;
 }
