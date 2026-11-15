@@ -141,3 +141,13 @@ Arithmetic `+ - * /` also accepts complex operands.
 (history [<int>])             ; show last n entries from the history file (all by default)
 (clear-history)
 ```
+
+
+
+```scm
+(print (+ 1 2 3 4 5 6))
+(print (lambda (x y) ))
+
+
+
+```
