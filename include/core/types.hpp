@@ -1,9 +1,3 @@
-/**
- * @file types.hpp
- * @brief Core value types and the variable lookup table.
- *
- * Shared by the parser and the evaluator.
- */
 /*
  *  We use decimal notation if not specified otherwise
 
@@ -43,7 +37,6 @@ Reserved is filled with 1s
 
 #pragma once
 #include <map>
-#include <string_view>
 
 /**
  * @brief Numeric value of an evaluated expression.
@@ -71,28 +64,41 @@ typedef double t_value;
  * | Integer    | 4     |
  * | Fraction   | 5     |
  * | Complex    | 6     |
+ * | Boolean    | 16    |
+ * | Vector     | 17    |
  *
  * @todo Replace the placeholder enumerator with the real prefixes.
  * @note The engine checks for this bit first when an expression is evaluated;
  *       nested expressions fail on the first error.
- * @note You cannot use variables out of your scope, variables are immutable
+ * @note You cannot change variables out of your scope, variables are immutable, unless you redefine with setq or def/deft
  */
-typedef enum {
-        T_NVL = 0,
-        T_EXP,
-        T_FUN,
-        T_STR,
-        T_INT,
-        T_FRA,
-        T_CPX
 
-} t_var_prefix;
+typedef enum { T_NVL = 0, T_EXP, T_FUN, T_STR, T_INT, T_FRA, T_CPX, T_BOL = 16, T_VECTOR = 17 } t_var_prefix;
 
 /**
  * @brief Variable Lookup Table: maps variable names to their values.
  *
  * Filled by `let`, read when a bare `<name>` is evaluated.
  */
+
+class t_vlt
+{
+      public:
+        std::map<std::string, t_value> vlt; ///< Name → value.
+};
 typedef struct {
-        std::map<std::string_view, t_value> vlt; ///< Name → value.
-} VLT;
+        size_t len;
+        size_t s;
+} t_string;
+
+typedef bool t_bool;
+typedef struct {
+        t_var_prefix type;
+        void        *data;
+} t_expression;
+
+typedef struct {
+
+} t_argument;
+
+typedef t_argument t_argument_list[];
