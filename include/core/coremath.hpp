@@ -482,7 +482,20 @@ void goniodeleni(struct goniometricky u,
 	w->r = u.r / v.r;
 	w->phi = u.phi - v.phi;
 }
+double dtor(double a){
+double v = 0;
 
+v = (*pi / 180) * a;
+return v;
+
+}
+double rtod(double a) {
+	double v = 0;
+
+	v = (180 / *pi) * a;
+	return v;
+
+}
 
 int main()
 {
