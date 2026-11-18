@@ -10,32 +10,13 @@ DOUBLE(as per IEEE 754):
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                             64bits                                                            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-
-INTEGER:
-Reserved is filled with 1s
-
-0                   1                   2                   3                   4                   5                   6
-0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|      Fill With 1s     |Reserv.|      Type     |    Reserved   |                              Int                              |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                             64bits                                                            |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-
-OTHER TYPES:
-Reserved is filled with 1s
-
-0                   1                   2                   3                   4                   5                   6
-0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|      Fill With 1s     |Reserv.|      Type     |    Reserved   |                              Ptr                              |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                             64bits                                                            |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+// TODO: OTHER DIAGRAMS WERE WRONG LAYOUT, Need to regen them
 
  */
 
 #pragma once
+#include <cmath>
+#include <cstdint>
 #include <map>
 
 /**
@@ -61,10 +42,10 @@ typedef double t_value;
  * | Expression | 1     |
  * | Function   | 2     |
  * | String     | 3     |
- * | Integer    | 4     |
+ * | Integer    | 4     | # in place
  * | Fraction   | 5     |
  * | Complex    | 6     |
- * | Boolean    | 16    |
+ * | Boolean    | 16    | #in place, just checking the MSB.
  * | Vector     | 17    |
  *
  * @todo Replace the placeholder enumerator with the real prefixes.
@@ -73,32 +54,42 @@ typedef double t_value;
  * @note You cannot change variables out of your scope, variables are immutable, unless you redefine with setq or def/deft
  */
 
-typedef enum { T_NVL = 0, T_EXP, T_FUN, T_STR, T_INT, T_FRA, T_CPX, T_BOL = 16, T_VECTOR = 17 } t_var_prefix;
-
+typedef enum {
+        T_NVL = 0,
+        T_EXP,
+        T_FUN,
+        T_STR,
+        T_INT,
+        T_FRA,
+        T_CPX,
+        T_BOL = 16,
+        T_VECTOR = 17,
+        T_ERR = 254,
+        T_DBL = 256,
+} t_var_prefix; // T_DBL will never be a possibile, but we need to return it as a type sometimes
+typedef uint32_t arena_ptr;
+typedef uint64_t arena_value;
 /**
  * @brief Variable Lookup Table: maps variable names to their values.
  *
  * Filled by `let`, read when a bare `<name>` is evaluated.
  */
+const arena_value          t_mask = (arena_value)0b111111111111;
+const arena_value          t_type_indicator = (arena_value)t_mask << 51;
+const arena_value          t_type_mask = (arena_value)255 << 32;
 
-class t_vlt
+static inline t_var_prefix get_type(arena_value a)
 {
-      public:
-        std::map<std::string, t_value> vlt; ///< Name → value.
+        if (t_type_indicator & a)
+                return T_DBL;
+        return (t_var_prefix)(a >> 39);
 };
-typedef struct {
-        size_t len;
-        size_t s;
-} t_string;
 
-typedef bool t_bool;
-typedef struct {
-        t_var_prefix type;
-        void        *data;
-} t_expression;
+typedef struct {            // function names are attached to the pointers we allocate.
+        arena_value r_type; // Return type and the value, or the pointer, look above for more info
 
-typedef struct {
+} t_func;
 
-} t_argument;
+typedef struct t_node {
 
-typedef t_argument t_argument_list[];
+} t_execution_analyzer_t_node;

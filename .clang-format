@@ -2,7 +2,7 @@ BasedOnStyle: LLVM
 IndentWidth: 8
 TabWidth: 8
 UseTab: Never
-AllowShortFunctionsOnASingleLine: None
+AllowShortFunctionsOnASingleLine: Inline
 AlignConsecutiveDeclarations: AcrossEmptyLines
 BreakBeforeBraces: Linux
 ColumnLimit: 200
