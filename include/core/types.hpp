@@ -15,9 +15,7 @@ DOUBLE(as per IEEE 754):
  */
 
 #pragma once
-#include <cmath>
 #include <cstdint>
-#include <map>
 
 /**
  * @brief Numeric value of an evaluated expression.
@@ -67,7 +65,7 @@ typedef enum {
         T_ERR = 254,
         T_DBL = 256,
 } t_var_prefix; // T_DBL will never be a possibile, but we need to return it as a type sometimes
-typedef uint32_t arena_ptr;
+typedef uint32_t t_ptr;
 typedef uint64_t arena_value;
 /**
  * @brief Variable Lookup Table: maps variable names to their values.
@@ -87,7 +85,6 @@ static inline t_var_prefix get_type(arena_value a)
 
 typedef struct {            // function names are attached to the pointers we allocate.
         arena_value r_type; // Return type and the value, or the pointer, look above for more info
-
 } t_func;
 
 typedef struct t_node {
