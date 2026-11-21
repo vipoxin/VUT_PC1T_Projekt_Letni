@@ -2,15 +2,13 @@
 //
 #include "iostream"
 #include "mathcore.h"
-#include "input.h"
-
+#include "vstup.h"
+#include "historie.h"
 using namespace std;
-
 int main() {
-    
-    char* vstup;
-  
-
+    char b = '10';
+    char* vstup = nullptr;
+    char* vysledek = &b;
     while (true) {
         vstup = vstup1();
 
@@ -24,7 +22,15 @@ int main() {
         break;
     }
 
-    printf("Zadal jsi: %s %lf\n", vstup,*PI);
+    printf("Zadal jsi: %s \n", vstup);
+
+    zapis(vstup,vysledek);
+
+    free(vstup);
+
+    return 0;
+}
+
 
     
 
