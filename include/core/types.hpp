@@ -72,9 +72,10 @@ typedef uint64_t arena_value;
  *
  * Filled by `let`, read when a bare `<name>` is evaluated.
  */
-const arena_value          t_mask = (arena_value)0b111111111111;
-const arena_value          t_type_indicator = (arena_value)t_mask << 51;
+const arena_value          t_nan_mask = (arena_value)0b111111111111;
+const arena_value          t_type_indicator = (arena_value)t_nan_mask << 51;
 const arena_value          t_type_mask = (arena_value)255 << 32;
+const arena_value          t_ptr_flag = (arena_value)1 << 40;
 
 static inline t_var_prefix get_type(arena_value a)
 {

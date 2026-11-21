@@ -31,17 +31,12 @@ namespace parser
 
 #define SYMBOL_L_BRACKET '('
 #define SYMBOL_R_BRACKET ')'
+typedef struct {
+        mi_heap_t *allocator; // Allocate returning vlaues here.
 
-t_value *p_evaluator(char *expr, uint64_t max_recursion_depth)
-{
-        int  state = 0;
-        char d = 0;
+} p_info;
 
-        while (!d) {
-        }
-        // TODO: Allocate the expression
-        return NULL;
-}
+t_value *p_evaluator(char *expr, uint64_t max_recursion_depth);
 
 } // namespace parser
 
