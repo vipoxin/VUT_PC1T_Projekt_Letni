@@ -1,25 +1,21 @@
 #include <iostream>
 #include <cstdio>
-#include <direct.h>
 
-void zapis(char* vstup) {
+
+
+void zapis(char* vstup, char* vysledek) {
     FILE* f = nullptr;
 
-    char cesta[512];
-    _getcwd(cesta, sizeof(cesta));
+    fopen_s(&f, "..\\..\\..\\historie.txt", "a");
 
-    printf("Pracovni adresar: %s\n", cesta);
-
-    errno_t chyba = fopen_s(&f, "..\\..\\..\\historie.txt", "a");
-
-    if (chyba != 0 || f == nullptr) {
-        printf("Chyba otevreni: %d\n", (int)chyba);
+    if (f == nullptr) {
+        printf("Nepodarilo se otevrit soubor.");
         return;
     }
 
-    fprintf(f, "%s=\n", vstup);
+    fputs(vstup, f);
+    fputc('=', f);
+    fputs(vysledek, f);
 
     fclose(f);
-
-    printf("Ulozeno do: %s\\storie.txt\n", cesta);
 }
