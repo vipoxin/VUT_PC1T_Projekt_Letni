@@ -1,47 +1,34 @@
-// projekt1.cpp: Definuje vstupní bod pro aplikaci.
+// testovani.cpp: Definuje vstupní bod pro aplikaci.
 //
-
-#include "projekt1.h"
+#include "iostream"
+#include "mathcore.h"
+#include "input.h"
 
 using namespace std;
 
 int main() {
-	int znak;
-	int hodnota = 0;
-	int* i = &hodnota;
-	char* pomocny;
-	int k = 2;
-	char* text = (char*)malloc(1 * sizeof(char));
-	printf("dejmi mi neco:");
+    
+    char* vstup;
+  
 
-	while ((znak = getchar()) != '\n' && znak != EOF) {
-		if (znak != '\b') {//backspace problem posunem index o jedno zpet. Kdyz je backspace tak neprobehne nova alokace.
+    while (true) {
+        vstup = vstup1();
 
+        if (vstup == nullptr) continue;
 
+        if (vstup[0] == '\0') {
+            free(vstup);
+            continue;
+        }
 
-			pomocny = (char*)realloc(text, k * sizeof(char));//realloc pridava vzdy jeden bajty mame jiny ukazatel protože by se prepsala prvni byt
-			k++;
-			if (pomocny == 0) {						//vraci kdyz nebude pridelen blok z pameti
-				printf("Moc druhy vstup");
-				return 1;
-			}
-			text = pomocny; //nahrajeme ukazatel z promocny do textu
-			text[*i] = znak;
-			(*i)++;
-		}
-		else (*i)--;
+        break;
+    }
 
+    printf("Zadal jsi: %s %lf\n", vstup,*PI);
 
+    
 
-	}
-	text[*i] = '\0';
-	int j = 0;
-	for (j;j < *i;j++) {
-		printf("%c", text[j]);
-		}
-	}
-
-
-
+    return 0;
+}
 
  
