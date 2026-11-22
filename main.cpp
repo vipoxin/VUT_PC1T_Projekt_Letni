@@ -1,18 +1,23 @@
-// testovani.cpp: Definuje vstupní bod pro aplikaci.
-//
-#include "iostream"
+#include <iostream>
+#include "parser.h"
 #include "mathcore.h"
-#include "vstup.h"
-#include "historie.h"
+#include "input.h"
+#include "history.h"
+
 using namespace std;
+
 int main() {
-    char b = '10';
+
     char* vstup = nullptr;
-    char* vysledek = &b;
+    double a = 0;
+    double* vysledek=&a;
+
     while (true) {
+
         vstup = vstup1();
 
-        if (vstup == nullptr) continue;
+        if (vstup == nullptr)
+            continue;
 
         if (vstup[0] == '\0') {
             free(vstup);
@@ -22,19 +27,22 @@ int main() {
         break;
     }
 
-    printf("Zadal jsi: %s \n", vstup);
+    printf("Zadal jsi: %s\n", vstup);
 
-    zapis(vstup,vysledek);
+    int delka = strlen(vstup);
+
+    int chyba = retezec(vstup, delka, vysledek);
+    printf("=%lf", *vysledek);
+
+    if (chyba == 0) {
+
+        zapis(vstup, vysledek);
+    }
+    else {
+        printf("Chyba parseru: %d\n", chyba);
+    }
 
     free(vstup);
 
     return 0;
 }
-
-
-    
-
-    return 0;
-}
-
- 
