@@ -19,11 +19,11 @@ double fmod1(double a, double b);
 double celomocneni(double a, int b);
 double ln(double a);
 double exp1(double x);
-double f(int b);
+double f1(int b);
 void e1();
 double mocnina(double a, double b);
 void pi1();
-double Log10(double a);
+double log10(double a);
 double logx(double a, double b);
 
 // Aritmetické operace

@@ -16,11 +16,11 @@ double* x2 = &x2hodnota;
 double nula1 = 0.0;
 
 double* pi = &nula;
-double* e= &nula1;
+double* e = &nula1;
 
 
 using namespace std;
-int mod(int a,int b) {
+int mod(int a, int b) {
 	if (b <= 0) return 0;
 
 	while (a < 0) {
@@ -55,8 +55,8 @@ double fmod1(double a, double b) {
 double celomocneni(double a, int b) {
 	double v = 1;
 
-	if (a == 0 && b < 0) return 0; 
-	if (a == 0 && b == 0) return 1; 
+	if (a == 0 && b < 0) return 0;
+	if (a == 0 && b == 0) return 1;
 
 	int exponent = b;
 
@@ -114,7 +114,7 @@ double exp1(double x) {
 
 	return v;
 }
-double f(int b) {
+double f1(int b) {
 	if (b >= 0) {
 
 		double v = 1;
@@ -132,14 +132,14 @@ double f(int b) {
 void e1() {
 	double v = 1;
 	for (int i = 1;i <= 100;i++) {
-		v += 1.0 / f(i);
+		v += 1.0 / f1(i);
 	}
 	*e = v;
 
 }
 
 double mocnina(double a, double b) {
-	if (a > 0 ) {
+	if (a > 0) {
 		return exp1(b * ln(a));
 	}
 
@@ -191,7 +191,7 @@ double logx(double a, double b) {
 }
 double plus(double a, double b)
 {
-    return a + b;
+	return a + b;
 }
 double minus(double a, double b)
 {
@@ -303,47 +303,47 @@ double arcsin(double x) {
 	if (abs1(x) > 1) return NAN1; // chyba
 	return arctg(x / odmocnina(1 - mocnina(x, 2), 2));
 }
-	double arccos(double x) {
-		if (abs1(x) > 1) return NAN1; // chyba
-		return (*pi) / 2 - arcsin(x);
+double arccos(double x) {
+	if (abs1(x) > 1) return NAN1; // chyba
+	return (*pi) / 2 - arcsin(x);
+}
+
+
+double kvadratickarovnice(double a, double b, double c) {
+
+	if (a == 0) {
+		return -1; // Není kvadratická rovnice
 	}
 
+	double D = mocnina(b, 2) - (4 * a * c);
 
-	double kvadratickarovnice(double a, double b, double c) {
+	// Ošetření nepřesnosti výpočtu diskriminantu
+	double tolerance = 1e-12 * (b * b + abs1(4 * a * c));
 
-		if (a == 0) {
-			return -1; // Není kvadratická rovnice
-		}
+	if (abs1(D) <= tolerance) {
+		D = 0;
+	}
 
-		double D = mocnina(b, 2) - (4 * a * c);
+	if (D > 0) {
+		*x1 = (-b + odmocnina(D, 2)) / (2 * a);
+		*x2 = (-b - odmocnina(D, 2)) / (2 * a);
+		return 1;
+	}
 
-		// Ošetření nepřesnosti výpočtu diskriminantu
-		double tolerance = 1e-12 * (b * b + abs1(4 * a * c));
+	if (D == 0) {
+		*x1 = -b / (2 * a);
+		*x2 = *x1;
+		return 0;
+	}
 
-		if (abs1(D) <= tolerance) {
-			D = 0;
-		}
+	if (D < 0) {
+		*x1 = -b / (2 * a);
+		*x2 = odmocnina(abs1(D), 2) / abs1(2 * a);
+		return 2;
+	}
 
-		if (D > 0) {
-			*x1 = (-b + odmocnina(D, 2)) / (2 * a);
-			*x2 = (-b - odmocnina(D, 2)) / (2 * a);
-			return 1;
-		}
-
-		if (D == 0) {
-			*x1 = -b / (2 * a);
-			*x2 = *x1;
-			return 0;
-		}
-
-		if (D < 0) {
-			*x1 = -b / (2 * a);
-			*x2 = odmocnina(abs1(D), 2) / abs1(2 * a);
-			return 2;
-		}
-
-		return -1;
-	} 
+	return -1;
+}
 
 double ctof(double a) {
 	return (9.0 / 5.0) * a + 32;
@@ -482,11 +482,11 @@ void goniodeleni(struct goniometricky u,
 	w->r = u.r / v.r;
 	w->phi = u.phi - v.phi;
 }
-double dtor(double a){
-double v = 0;
+double dtor(double a) {
+	double v = 0;
 
-v = (*pi / 180) * a;
-return v;
+	v = (*pi / 180) * a;
+	return v;
 
 }
 double rtod(double a) {
@@ -495,57 +495,4 @@ double rtod(double a) {
 	v = (180 / *pi) * a;
 	return v;
 
-}
-
-int main()
-{
-	pi1();
-	e1();
-	double a = NAN1;
-	double b = a + 10;
-
-	printf("%d\n", b != b);
-
-	printf("\n========== TESTOVANI CHYBOVYCH STAVU ==========\n");
-
-	printf("\n--- DELENI NULOU ---\n");
-	printf("1 / 0 = %.12f\n", deleno(1, 0));
-	printf("0 / 0 = %.12f\n", deleno(0, 0));
-	printf("-5 / 0 = %.12f\n", deleno(-5, 0));
-
-	printf("\n--- LOGARITMY ---\n");
-	printf("ln(0) = %.12f\n", ln(0));
-	printf("ln(-1) = %.12f\n", ln(-1));
-	printf("logx(10, 1) = %.12f\n", logx(10, 1));
-	printf("logx(-10, 2) = %.12f\n", logx(-10, 2));
-	printf("logx(10, -2) = %.12f\n", logx(10, -2));
-
-	printf("\n--- ODMOCNINY ---\n");
-	printf("sqrt(-4) = %.12f\n", odmocnina(-4, 2));
-	printf("sqrt(-100) = %.12f\n", odmocnina(-100, 2));
-	printf("cbrt(-27) = %.12f\n", odmocnina(-27, 3));
-	printf("4th root of -16 = %.12f\n", odmocnina(-16, 4));
-	printf("0th root of 16 = %.12f\n", odmocnina(16, 0));
-
-	printf("\n--- INVERZNI GONIOMETRICKE FUNKCE ---\n");
-	printf("arcsin(1.1) = %.12f\n", arcsin(1.1));
-	printf("arcsin(-1.1) = %.12f\n", arcsin(-1.1));
-	printf("arccos(1.1) = %.12f\n", arccos(1.1));
-	printf("arccos(-1.1) = %.12f\n", arccos(-1.1));
-
-	printf("\n--- KVADRATICKE ROVNICE ---\n");
-
-	printf("0x^2 + 2x + 1 = 0\n");
-	printf("Stav: %.0f\n", kvadratickarovnice(0, 2, 1));
-
-	printf("0x^2 + 0x + 0 = 0\n");
-	printf("Stav: %.0f\n", kvadratickarovnice(0, 0, 0));
-
-	printf("\n--- FAKTORIAL ---\n");
-	printf("-1! = %.12f\n", f(-1));
-	printf("-5! = %.12f\n", f(-5));
-
-	printf("\n========== KONEC TESTOVANI CHYBOVYCH STAVU ==========\n");
-
-	return 0;
 }
