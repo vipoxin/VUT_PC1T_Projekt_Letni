@@ -8,13 +8,11 @@ project(
 
 sources = []
 subdir('src')
-
-# Uses system mimalloc if present, otherwise falls back to deps/mimalloc.wrap
-minalloc_dep = dependency('mimalloc')
+gmp = dependency('gmp')
 executable(
         'projekt',
         'main.cpp',
         sources,
-        dependencies: [minalloc_dep],
+        dependencies: [gmp],
 )
 meson.add_postconf_script('mv', 'compile_commands.json', meson.project_source_root())

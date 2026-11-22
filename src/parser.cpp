@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-#include "include/core/parser.hpp"
-=======
 #include "include/mathcore.h"
 #include <cstring>
 #include <ctype.h>
@@ -499,4 +496,3 @@ int retezec(char *vstup, int delka, double *vysledek)
 
         return 0;
 }
->>>>>>> devo
