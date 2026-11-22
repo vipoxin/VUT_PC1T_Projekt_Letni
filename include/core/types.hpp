@@ -47,9 +47,7 @@ typedef double t_value;
  * | Vector     | 17    |
  *
  * @todo Replace the placeholder enumerator with the real prefixes.
- * @note The engine checks for this bit first when an expression is evaluated;
- *       nested expressions fail on the first error.
- * @note You cannot change variables out of your scope, variables are immutable, unless you redefine with setq or def/deft
+ * @note You cannot change variables out of your scope, variables are immutable, unless you redefine with or def/deft, that is only possible in the main scope.
  */
 
 typedef enum {
@@ -67,6 +65,7 @@ typedef enum {
 } t_var_prefix; // T_DBL will never be a possibile, but we need to return it as a type sometimes
 typedef uint32_t t_ptr;
 typedef uint64_t arena_value;
+
 /**
  * @brief Variable Lookup Table: maps variable names to their values.
  *
@@ -83,11 +82,3 @@ static inline t_var_prefix get_type(arena_value a)
                 return T_DBL;
         return (t_var_prefix)(a >> 39);
 };
-
-typedef struct {            // function names are attached to the pointers we allocate.
-        arena_value r_type; // Return type and the value, or the pointer, look above for more info
-} t_func;
-
-typedef struct t_node {
-
-} t_execution_analyzer_t_node;
