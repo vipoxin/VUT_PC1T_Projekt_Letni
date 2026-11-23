@@ -1,50 +1,28 @@
-﻿
-#include "include/history.h"
-#include "include/input.h"
-#include "include/mathcore.h"
-#include "include/parser.h"
+
 #include <iostream>
-#include <string.h>
+#include "include/parser.h"
+#include "include/mathcore.h"
+#include "include/input.h"
+#include "include/history.h"
 
 using namespace std;
 
-int main()
-{
+int main() {
+    char* vstup = nullptr;
+    double a = 0;
+    double* vysledek = &a;
+    int i = 0;
+    vstup = vstup1();
 
-        char   *vstup = nullptr;
-        double  a = 0;
-        double *vysledek = &a;
+    int chyba = hlavniretezec(vstup, &i, vysledek);
 
-        while (true) {
+    if (chyba == 0) {
+        printf("=%lf\n", *vysledek);
+    }
+    else {
+        printf("Chyba parseru: %d\n", chyba);
+    }
 
-                vstup = vstup1();
+    free(vstup);
 
-                if (vstup == nullptr)
-                        continue;
-
-                if (vstup[0] == '\0') {
-                        free(vstup);
-                        continue;
-                }
-
-                break;
-        }
-
-        printf("Zadal jsi: %s\n", vstup);
-
-        int delka = strlen(vstup);
-
-        int chyba = retezec(vstup, delka, vysledek);
-        printf("=%lf", *vysledek);
-
-        if (chyba == 0) {
-
-                zapis(vstup, vysledek);
-        } else {
-                printf("Chyba parseru: %d\n", chyba);
-        }
-
-        free(vstup);
-
-        return 0;
 }
