@@ -1,9 +1,8 @@
-
 #include <iostream>
-#include "include/parser.h"
-#include "include/mathcore.h"
-#include "include/input.h"
-#include "include/history.h"
+#include "/include/parser.h"
+#include "/include/mathcore.h"
+#include "/include/input.h"
+#include "/include/history.h"
 
 using namespace std;
 
@@ -15,7 +14,7 @@ int main() {
     vstup = vstup1();
 
     int chyba = hlavniretezec(vstup, &i, vysledek);
-
+    zapis(vstup,vysledek)
     if (chyba == 0) {
         printf("=%lf\n", *vysledek);
     }
@@ -26,3 +25,4 @@ int main() {
     free(vstup);
 
 }
+
