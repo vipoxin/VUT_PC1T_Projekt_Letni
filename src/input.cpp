@@ -1,5 +1,6 @@
 #include "include/mathcore.h"
-#include <iostream>
+#include <stdio.h>
+#include <stdlib.h>
 
 char *vstup1()
 {
@@ -93,8 +94,7 @@ char *vstup1()
                                 hodnota--;
                         }
                 } else {
-                        pomocny =
-                            (char *)realloc(text, (hodnota + 2) * sizeof(char));
+                        pomocny = (char *)realloc(text, (hodnota + 2) * sizeof(char));
 
                         if (pomocny == nullptr) {
                                 free(text);
