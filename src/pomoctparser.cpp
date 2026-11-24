@@ -1,6 +1,7 @@
 #include "include/mathcore.h"
 #include "include/parser.h"
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <ctype.h>
 #include <stdio.h>
@@ -357,6 +358,35 @@ int funkce(char *vstup, int *i, double *vysledek)
 
                 *vysledek = ln(x);
 
+                return 0;
+        }
+        if (strncmp(vstup + *i, "fac", 3) == 0) {
+                *i += 3;
+                if (vstup[*i] != '(')
+                        return 1;
+                (*i)++;
+
+                int k = 0;
+                while (vstup[*i] != ')' && vstup[*i] != '\0') {
+                        if (k >= 99)
+                                return 2;
+                        pomocna[k++] = vstup[*i];
+                        (*i)++;
+                }
+
+                if (vstup[*i] != ')')
+                        return 1;
+                (*i)++;
+                pomocna[k] = '\0';
+
+                int    p = 0;
+                double x = cisla(pomocna, &p);
+                if (p == 0 || pomocna[p] != '\0')
+                        return 1;
+                if (x < 0 || x != (double)(long)x)
+                        return 5;
+
+                *vysledek = factorial((long)x);
                 return 0;
         }
 

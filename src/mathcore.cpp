@@ -520,3 +520,12 @@ double rtod(double a)
         v = (180 / *pi) * a;
         return v;
 }
+
+double factorial(long a)
+{
+        double acc = 1;
+        while (a > 0) {
+                acc = acc * a--;
+        }
+        return acc;
+}
