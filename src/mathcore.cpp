@@ -1,13 +1,13 @@
 // funkcematematicke.cpp: Definuje vstupní bod pro aplikaci.
 //
 
-#include "stdio.h"
-struct komplexni {
+#include "stdio.h"//zakldni funkce
+struct komplexni {//definujeme strukturu pro komplexni cisla
 	double real;
 	double imag;
 };
 double nula = 0.0;
-double NAN1 = nula / nula;
+double NAN1 = nula / nula;//definujeme si vlastni NaN
 double x1hodnota = 0;
 double x2hodnota = 0;
 double* x1 = &x1hodnota;
@@ -15,12 +15,12 @@ double* x2 = &x2hodnota;
 
 double nula1 = 0.0;
 
-double* pi = &nula;
-double* e = &nula1;
+double* pi = &nula;//vytvarime pointer pro pi
+double* e = &nula1;//vytvarime pointer pro pi
 
 
-using namespace std;
-int mod(int a, int b) {
+
+int mod(int a, int b) { //funkce mod
 	if (b <= 0) return 0;
 
 	while (a < 0) {
@@ -33,13 +33,13 @@ int mod(int a, int b) {
 
 	return a;
 }
-double abs1(double a) {
+double abs1(double a) {//funkce absolutni hodnota
 	if (a < 0) {
 		return -a;
 	}
 	return a;
 }
-double fmod1(double a, double b) {
+double fmod1(double a, double b) {//funkce modula ale pro realna cisla 
 	if (b <= 0) return 0;
 
 	while (a < 0) {
@@ -52,7 +52,7 @@ double fmod1(double a, double b) {
 
 	return a;
 }
-double celomocneni(double a, int b) {
+double celomocneni(double a, int b) {//potrebujeme prvne nadefinovat celociselne mocneni
 	double v = 1;
 
 	if (a == 0 && b < 0) return 0;
@@ -72,7 +72,7 @@ double celomocneni(double a, int b) {
 
 	return v;
 }
-double ln(double a) {
+double ln(double a) {//prirozeni logaritmus 
 	if (a <= 0) return NAN1;
 
 	const double LN2 = 0.6931471805599453; // konstanta pro zlepseni ln(2)
@@ -99,7 +99,7 @@ double ln(double a) {
 
 	return 2 * v + k * LN2;
 }
-double exp1(double x) {
+double exp1(double x) {//exponcionalni funkce
 	if (x < 0) {
 		return 1 / exp1(-x);
 	}
@@ -114,7 +114,7 @@ double exp1(double x) {
 
 	return v;
 }
-double f1(int b) {
+double f1(int b) {//faktorial
 	if (b >= 0) {
 
 		double v = 1;
@@ -129,16 +129,16 @@ double f1(int b) {
 
 
 
-void e1() {
+double e1() {//eulorovo cislo
 	double v = 1;
 	for (int i = 1;i <= 100;i++) {
 		v += 1.0 / f1(i);
 	}
-	*e = v;
+	return v;
 
 }
 
-double mocnina(double a, double b) {
+double mocnina(double a, double b) {//obecne mocneni
 	if (a > 0) {
 		return exp1(b * ln(a));
 	}
@@ -161,7 +161,7 @@ double mocnina(double a, double b) {
 
 
 
-void pi1() {
+double pi1() {//pi
 	double a = 0;
 	double b = 0;
 
@@ -175,33 +175,34 @@ void pi1() {
 			((2 * i + 1) * celomocneni(239, 2 * i + 1));
 	}
 
-	*pi = 16 * a - 4 * b;
+	*pi= 16 * a - 4 * b;
+	return *pi;
 }
-double log10(double a) {
+double oj_log10(double a) {//log10
 	if (a > 0) {
 		double v = ln(a) / ln(10);
 		return v;
 	}return NAN1;
 }
 double logx(double a, double b) {
-	if (a > 0 && b > 0 && b != 1) {
-		return ln(a) / ln(b);
+	if (a > 0 && a != 1 && b > 0) {
+		return ln(b) / ln(a);
 	}
 	return NAN1;
 }
-double plus(double a, double b)
+double plus(double a, double b)//plus
 {
 	return a + b;
 }
-double minus(double a, double b)
+double minus(double a, double b)//minus
 {
 	return a - b;
 }
-double krat(double a, double b) {
+double krat(double a, double b) {//krat 
 
 	return a * b;
 }
-double deleno(double a, double b) {
+double deleno(double a, double b) {//deleno
 
 	if (b != 0) {
 		return a / b;
@@ -254,19 +255,24 @@ double tangens(double a) {
 	return c / d;
 }
 double odmocnina(double a, double b) {
-	if (b <= 0) return NAN1;
+	if (b <= 0 || b != (int)b)
+		return NAN1;
 
-	if (a == 0) return 0;
+	if (a == 0)
+		return 0;
 
 	if (a < 0) {
-		if (b != (int)b || mod((int)b, 2) == 0) return NAN1;
+		if ((int)b % 2 == 0)
+			return NAN1;
+
 		return -odmocnina(-a, b);
 	}
 
 	double x = a;
 
-	for (int i = 0; i < 30; i++) {
-		x = (1.0 / b) * ((x * (b - 1)) + (a / mocnina(x, b - 1)));
+	for (int i = 0; i < 100; i++) {
+		x = (1.0 / b) *
+			((x * (b - 1)) + (a / celomocneni(x, b - 1)));
 	}
 
 	return x;
@@ -345,45 +351,45 @@ double kvadratickarovnice(double a, double b, double c) {
 	return -1;
 }
 
-double ctof(double a) {
+double ctof(double a) {//celsius to fehreint
 	return (9.0 / 5.0) * a + 32;
 }
 
 double ftoc(double a) {
-	return (5.0 / 9.0) * (a - 32);
+	return (5.0 / 9.0) * (a - 32);//fehreint to celsius
 }
 
 double ftok(double a) {
-	return (5.0 / 9.0) * (a + 459.67);
+	return (5.0 / 9.0) * (a + 459.67);//fehreint to kelvin
 }
 
 double ktof(double a) {
-	return (9.0 / 5.0) * a - 459.67;
+	return (9.0 / 5.0)*(a - 459.67);//kelvin to fehreint
 }
 
-double ctok(double a) {
+double ctok(double a) {//celsius to kelvin
 	return a + 273.15;
 }
 
-double ktoc(double a) {
+double ktoc(double a) {//kelvin to celsius
 	return a - 273.15;
 }
-void komplexnialscitani(struct komplexni u, struct komplexni v, struct komplexni* w) {
+void komplexnialscitani(struct komplexni u, struct komplexni v, struct komplexni* w) {//soucest komplexniho cisla v algebraickem tvaru
 	w->real = u.real + v.real;
 	w->imag = u.imag + v.imag;
 }
 
-void komplexnialodecitani(struct komplexni u, struct komplexni v, struct komplexni* w) {
+void komplexnialodecitani(struct komplexni u, struct komplexni v, struct komplexni* w) {//odecitani komplexniho cisla v algebraickem tvaru
 	w->real = u.real - v.real;
 	w->imag = u.imag - v.imag;
 }
 
-void komplexnialonasobeni(struct komplexni u, struct komplexni v, struct komplexni* w) {
+void komplexnialonasobeni(struct komplexni u, struct komplexni v, struct komplexni* w) {//soucin komplexniho cisla v algebraickem tvaru
 	w->real = (u.real * v.real) - (u.imag * v.imag);
 	w->imag = (u.real * v.imag) + (u.imag * v.real);
 }
 
-void komplexnialodeleni(struct komplexni u, struct komplexni v, struct komplexni* w) {
+void komplexnialodeleni(struct komplexni u, struct komplexni v, struct komplexni* w) {//deleni komplexniho cisla v algebraickem tvaru
 	double jmenovatel = (v.real * v.real) + (v.imag * v.imag);
 
 	if (jmenovatel != 0) {
@@ -433,8 +439,8 @@ void goniometrickyNaKomplexni(struct goniometricky z, struct komplexni* w)
 	w->imag = z.r * sinus(z.phi);
 }
 
-// Scitani
-void gonioscitani(struct goniometricky u,
+
+void gonioscitani(struct goniometricky u,//scitani komplexni cisel v goniometricke tvaru 
 	struct goniometricky v,
 	struct goniometricky* w)
 {
@@ -448,8 +454,8 @@ void gonioscitani(struct goniometricky u,
 	komplexnigoniometricky(c, &w->r, &w->phi);
 }
 
-// Odecteni
-void gonioodcitani(struct goniometricky u,
+
+void gonioodcitani(struct goniometricky u, //odecitani komplexni cisel v goniometricke tvaru 
 	struct goniometricky v,
 	struct goniometricky* w)
 {
@@ -463,8 +469,8 @@ void gonioodcitani(struct goniometricky u,
 	komplexnigoniometricky(c, &w->r, &w->phi);
 }
 
-// Nasobeni
-void gonionasobeni(struct goniometricky u,
+
+void gonionasobeni(struct goniometricky u,//nasobeni komplexni cisel v goniometricke tvaru 
 	struct goniometricky v,
 	struct goniometricky* w)
 {
@@ -472,8 +478,8 @@ void gonionasobeni(struct goniometricky u,
 	w->phi = u.phi + v.phi;
 }
 
-// Deleni
-void goniodeleni(struct goniometricky u,
+
+void goniodeleni(struct goniometricky u, //deleni komplexni cisel v goniometricke tvaru 
 	struct goniometricky v,
 	struct goniometricky* w)
 {
@@ -482,17 +488,19 @@ void goniodeleni(struct goniometricky u,
 	w->r = u.r / v.r;
 	w->phi = u.phi - v.phi;
 }
-double dtor(double a) {
+double dtor(double a) {//stupnu to radiany
 	double v = 0;
 
 	v = (*pi / 180) * a;
 	return v;
 
 }
-double rtod(double a) {
+double rtod(double a) {//radiany to stupne
 	double v = 0;
 
 	v = (180 / *pi) * a;
 	return v;
+
+}
 
 }
