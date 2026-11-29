@@ -20,9 +20,9 @@ double celomocneni(double a, int b);
 double ln(double a);
 double exp1(double x);
 double f1(int b);
-void e1();
+double e1();
 double mocnina(double a, double b);
-void pi1();
+double pi1();
 double log10(double a);
 double logx(double a, double b);
 
