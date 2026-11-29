@@ -1,0 +1,5 @@
+Documentation:
+        CommentFormat: Doxygen
+CompileFlags:
+        # -Xclang removed, as mimalloc is retarded and puts some other args to compilation
+        Remove: [-Xclang, -fno-split-cold-code*]
