@@ -11,11 +11,12 @@ project(
 sources = []
 subdir('src')
 #fmt_dep = dependency('fmt')
+fmt_dep = dependency('fmt', default_options: ['default_library=static'])
 executable(
         'projekt',
         'main.cpp',
         sources,
-        dependencies: [],
+        dependencies: [fmt_dep],
 )
 # 'mv' is not available on Windows
 if build_machine.system() != 'windows'

@@ -9,9 +9,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
-#define INF(x) fmt::println(fmt::fg(fmt::color::green), "OK: {}", x)
-#define ERR(x) fmt::println(fmt::fg(fmt::color::red), "ERR: {}", x)
+#define INF(x) fmt::print(fmt::fg(fmt::color::green), "OK: {}\n", x)
+#define ERR(x) fmt::print(fmt::fg(fmt::color::red), "ERR: {}\n", x)
 using namespace std;
 
 int main()
@@ -29,7 +28,8 @@ int main()
         printf("====================================================\n");
         printf("             VEDECKA KALKULACKA - NAPOVEDA\n");
         printf("====================================================\n");
-        printf(" POZN: Veskere uhly se zadavaji v RAD, pro jine jednotky pouzijte dtor(d)\n");
+        printf(" POZN: Veskere uhly se zadavaji v RAD, pro jine jednotky "
+               "pouzijte dtor(d)\n");
         printf("Napr: sin(dtor(180))\n");
         printf("\n");
         printf(" ARITMETIKA\n");
