@@ -29,7 +29,8 @@ int main()
         printf("====================================================\n");
         printf("             VEDECKA KALKULACKA - NAPOVEDA\n");
         printf("====================================================\n");
-
+        printf(" POZN: Veskere uhly se zadavaji v RAD, pro jine jednotky pouzijte dtor(d)\n");
+        printf("Napr: sin(dtor(180))\n");
         printf("\n");
         printf(" ARITMETIKA\n");
         printf("----------------------------------------------------\n");
