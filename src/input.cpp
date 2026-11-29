@@ -1,114 +1,85 @@
-#include "include/mathcore.h"
+#include "include/input.hpp"
+#include <algorithm>
+#include <cctype>
+#include <charconv>
+#include <expected>
 #include <iostream>
+#include <string>
 
-char *vstup1()
+std::optional<std::string> get_user_input()
 {
-        pi1();
+        // pi1();
+        std::cout << "Dej mi neco: " << std::flush;
 
-        int   znak;
-        int   hodnota1 = 0;
-        int   hodnota = 0;
-        char *pomocny;
-
-        int  *rad_variable = &hodnota1;
-
-        printf("\n========== VEDECKA KALKULACKA ==========\n"
-               "\n"
-               " ARITMETIKA:\n"
-               "   5+3   5-3   5*3   5/3\n"
-               "   mod(5,3)   abs(-5)   fmod(5.5,2)\n"
-               "\n"
-               " MOCNINY A ODMOCNINY:\n"
-               "   celomocneni(2,3)   mocnina(2,3)\n"
-               "   odmocnina(8,3)\n"
-               "\n"
-               " LOGARITMY A EXPONENCIALNI FUNKCE:\n"
-               "   ln(5)   Log10(100)   logx(8,2)   exp1(2)\n"
-               "\n"
-               " GONIOMETRIE:\n"
-               "   sinus(30)   cosinus(60)   tangens(45)\n"
-               "   arcsin(0.5)   arccos(0.5)   arctg(1)\n"
-               "\n"
-               " KVADRATICKE ROVNICE:\n"
-               "   kvadratickarovnice(1,-3,2)\n"
-               "\n"
-               " KOMPLEXNI CISLA:\n"
-               "   komplexnialscitani((2,3),(4,5))\n"
-               "   komplexnialodecitani((2,3),(4,5))\n"
-               "   komplexnialonasobeni((2,3),(4,5))\n"
-               "   komplexnialodeleni((2,3),(4,5))\n"
-               "   komplexnigoniometricky((3,4))\n"
-               "   goniometrickyNaKomplexni((5,0.93))\n"
-               "\n"
-               " PREVODY UHLU:\n"
-               "   dtor(180)   rtod(3.14159)\n"
-               "\n"
-               " PREVODY TEPLOT:\n"
-               "   ctof(25)   ftoc(77)   ftok(77)\n"
-               "   ktof(300)   ctok(25)   ktoc(300)\n"
-               "\n"
-               "=======================================\n");
-
-        // Výběr radiánů nebo stupňů
-        printf("Radiany (1) nebo stupne (2), Enter = bez nastaveni: ");
-
-        znak = getchar();
-
-        if (znak == '\n' || znak == EOF) {
-                *rad_variable = 0;
-        } else {
-                ungetc(znak, stdin);
-
-                while (true) {
-                        if (scanf("%d", rad_variable) != 1) {
-                                *rad_variable = 0;
-                        }
-
-                        while ((znak = getchar()) != '\n' && znak != EOF) {
-                        }
-
-                        if (*rad_variable >= 0 && *rad_variable <= 2) {
-                                break;
-                        }
-
-                        printf("Zadej 1, 2 nebo Enter: ");
-                }
-        }
-
-        // Alokace paměti pro výraz
-        int   k = 1;
-        char *text = (char *)malloc(k * sizeof(char));
-
-        if (text == nullptr) {
-                return nullptr;
-        }
-
-        printf("Dej mi neco: ");
-
-        // Načítání výrazu
-        while ((znak = getchar()) != '\n' && znak != EOF) {
-
-                if (znak == '\b' || znak == 127) {
-                        if (hodnota > 0) {
-                                hodnota--;
-                        }
-                } else {
-                        pomocny =
-                            (char *)realloc(text, (hodnota + 2) * sizeof(char));
-
-                        if (pomocny == nullptr) {
-                                free(text);
-                                printf("Moc dlouhy vstup");
-                                return nullptr;
-                        }
-
-                        text = pomocny;
-                        text[hodnota] = (char)znak;
-                        hodnota++;
-                }
-        }
-
-        text[hodnota] = '\0';
-
+        std::string text;
+        if (!std::getline(std::cin, text))
+                return std::nullopt; // an error or interrupt
         return text;
+}
+
+
+bool is_input_valid(std::string_view s)
+{
+        constexpr std::string_view allowed = "+-*/^(),. ";
+        return s.size() <= 99 // parser fails on 99+ anyways
+               && std::ranges::all_of(s, [&](unsigned char c) { // yummy lambda
+                          return std::isalnum(c) || allowed.contains((char)c);
+                  });
+}
+
+std::expected<std::string, std::string>
+i_walk_input_emplace_vars(const i_pamet &mem, std::basic_string<char> tmp)
+{
+        for (size_t iter = 0; iter < tmp.size(); iter++) {
+                if (!std::isupper((unsigned char)tmp[iter]))
+                        continue;
+                size_t idx = iter;
+                while (idx < tmp.size() &&
+                       std::isupper((unsigned char)tmp[idx]))
+                        idx++;
+
+                std::string name = tmp.substr(iter, idx - iter);
+                if (idx < tmp.size() && tmp[idx] == '(')
+                        return std::unexpected("'" + name +
+                                               "(' is not allowed, "
+                                               "function names are lowercase");
+
+                auto slot = mem.memory.find(name);
+                if (slot == mem.memory.end())
+                        return std::unexpected("Memory '" + name +
+                                               "' is not set");
+
+                char buf[32];
+                auto res = std::to_chars(buf, buf + sizeof(buf), slot->second);
+                std::string d(buf, res.ptr);
+                tmp.replace(iter, idx - iter, d);
+
+                iter += d.length();
+        }
+        return tmp;
+}
+//;set <VAR> <VAR>
+
+std::expected<std::string, std::string>
+set_mem_named(i_pamet &mem, std::string dst, std::string src)
+{
+        if (src.length() < 1 || dst.length() < 1)
+                return std::unexpected("No SRC or DST specified");
+        if (!std::ranges::all_of(src + dst,
+                                 [](unsigned char c) { return std::isupper(c); }))
+                return std::unexpected(
+                    "Variable names are not capital"); // Ugly, but concise :3
+        auto slot = mem.memory.find(src);
+        if (slot == mem.memory.end())
+                return std::unexpected("Memory '" + src + "' is not set");
+
+        mem.memory[dst] = slot->second;
+        return "Memory '" + dst + "' set";
+}
+
+
+
+void pamet_nastav_posledni(i_pamet &mem, double d)
+{
+        mem.memory["ANS"] = d;
 }

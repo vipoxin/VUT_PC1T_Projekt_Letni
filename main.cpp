@@ -1,18 +1,27 @@
-#include <iostream>//strncmp(),strlen()
-#include "parser.h"//hlavniretezec() 
-#include "pomoctparser.h"//kvd()
-#include "input.h"//vstup1(),pamet_nastav_posledni()
-#include "history.h"//zapis1()
+#include "include/history.h" //zapis1()
+#include "include/input.hpp" //vstup1(),pamet_nastav_posledni()
+#include "include/parser.h"  //hlavniretezec()
+#include "include/pomoctparser.h"
+#include <fmt/color.h>
+#include <iostream>
+#include <map>
+#include <stdio.h>
+#include <stdlib.h>
 
+#define INF(x) fmt::println(fmt::fg(fmt::color::green), "OK: {}", x)
+#define ERR(x) fmt::println(fmt::fg(fmt::color::red), "ERR: {}", x)
 using namespace std;
 
-int main() {
-    char* vstup = nullptr;//pomocni ukazatel, kdyby z inputu nic neprislo
-    double a = 0; //pomocna promena pro inicializaci vysledku 
-    double* vysledek = &a;
-    double v[4] = {};//pole pro kvd
-    int i = 0; //pomocna promena (souradnice v poly vstupniho stringu)
-    
+int main()
+{
+        // char  *vstup = nullptr; // pomocni ukazatel, kdyby z inputu nic
+        // neprislo
+        double  a = 0; // pomocna promena pro inicializaci vysledku
+        double *vysledek = &a;
+        double  v[4] = {}; // pole pro kvd
+        int     i = 0; // pomocna promena (souradnice v poly vstupniho stringu)
+        i_pamet mem;
+        mem.memory = std::map<std::string, double>();
 
         printf("\n");
         printf("====================================================\n");
@@ -132,79 +141,79 @@ int main() {
         printf("  Lze pouzivat desetinna i zaporna cisla.\n");
         printf("  Priklad: -5.25+10\n");
         printf("\n");
-        printf(" PAMET:\n");
-        printf("   a       - nacteni hodnoty z pameti A\n");
-        printf("   b       - nacteni hodnoty z pameti B\n");
-        printf("   c       - nacteni hodnoty z pameti C\n");
-        printf("   a =     - ulozeni vysledku do pameti A\n");
-        printf("   b =     - ulozeni vysledku do pameti B\n");
-        printf("   c =     - ulozeni vysledku do pameti C\n");
-        printf("\n");
-        printf(" Priklad:\n");
-        printf("   10+5    - vypocita 15\n");
-        printf("   a       - nacte hodnotu ulozenou v pameti A\n");
-        printf("   a+10    - pouzije hodnotu z pameti A ve vypoctu\n");
-        printf("\n");
-        printf("   q       - vypne se program\n");
+        printf("====================================================\n");
+        printf("                SYSTEMOVE PRIKAZY                   \n");
+        printf(" - Vzdy zacinaji znakem ';' a nasleduje jmeno prikazu\n");
+        printf(";q                                 - vypne se program\n");
+        printf("================\nPAMET:\n");
+        printf("Posledni vypocet je vzdy ulozen v promenne ANS \n");
+        printf(";set <A> <B>                       - nastavi hodnotu pr. A na "
+               "hodnotu B  \n");
+        printf(" PRIKLAD: \n");
+        printf("ANS+12+3 \n");
         printf("====================================================\n");
         printf("              KONEC NAPOVEDY\n");
         printf("====================================================\n\n");
-    
 
+        // main.cpp
+        while (auto radek = get_user_input()) {
+                if (radek->empty())
+                        continue;
+                if (radek->starts_with(";")) {
+                        radek->erase(0, 1);
+                        if (radek->starts_with("q"))
+                                break;
+                        if (radek->starts_with("set ")) {
+                                radek->erase(0, 4);
+                                auto pos = radek->find(' ');
+                                if (pos == std::string::npos) {
+                                        ERR("Missing arguments for set");
+                                        continue;
+                                }
+                                auto res =
+                                    set_mem_named(mem, radek->substr(0, pos),
+                                                  radek->substr(pos + 1));
+                                if (!res) {
+                                        ERR("Command failed: " + res.error());
+                                        continue;
+                                }
+                                INF(res->c_str());
+                                continue;
+                        } else {
+                                ERR(std::string("Unknown command: ") +
+                                    radek->data());
+                                continue;
+                        }
+                }
+                auto vstup = i_walk_input_emplace_vars(mem, *radek);
+                if (!vstup) {
+                        ERR(vstup.error());
+                        continue;
+                }
+                if (!is_input_valid(*vstup)) {
+                        ERR("Invalid character or input too long");
+                        continue;
+                }
 
-
-    while (true) {
-
-        vstup = vstup1(); //vola funkci pro vstup a adresu vstupu
-
-        if (vstup == nullptr)// kontroluje ze funkce vstup1 vratila platni ukazatel(typicky nastane tato podminka kdyz operacni system neprizadi pamet)
-            break;
-
-        if (strcmp(vstup, "q") == 0) { //kdyz uzivatel zmackne q ukonci se hlavni cyklus coz ukonci program
-            free(vstup);
-            break;
+                if (vstup->starts_with("kvd")) {
+                        int chyba = vysledekkvd(vstup->data(), v);
+                        if (chyba != 0) {
+                                ERR(std::string("Parser has failed with error "
+                                                "number:") +
+                                    std::to_string(chyba));
+                                continue;
+                        } else
+                                zapisKVD(radek->data(), v);
+                } else {
+                        int chyba = hlavniretezec(vstup->data(), &i, vysledek);
+                        if (chyba == 0) {
+                                uloz_historii(radek->data(), vysledek);
+                                pamet_nastav_posledni(mem, *vysledek);
+                                printf("=%lf\n", *vysledek);
+                        } else
+                                ERR(std::string("Parser has failed with error "
+                                                "number:") +
+                                    std::to_string(chyba));
+                }
         }
-
-        if (strlen(vstup) == 0) { //kontroluje jestli uzivatel neco zadal
-            free(vstup);
-            continue;
-        }
-
-        
-
-        if (strncmp(vstup, "kvd", 3) == 0) {
-
-            int chyba = vysledekkvd(vstup, v);
-
-            if (chyba != 0) {
-                printf("Chyba parseru: %d\n", chyba);
-            }
-            else {
-                zapisKVD(vstup, v);
-            }
-        }
-        else {
-
-            int chyba = hlavniretezec(vstup, &i, vysledek); //vola vstupni funkci pro parser a ta vraci budto 0 (vse ok)nebo jine cislo (neco se pokazilo) 
-
-            if (chyba == 0) {
-                zapis(vstup, vysledek);//vola se funkce zapis ktera zapisuje do historie
-                pamet_nastav_posledni(vstup, *vysledek);
-
-                printf("=%lf\n", *vysledek);//vypise vysledek krome kvadraticke rovnice 
-            }
-            else {
-                printf("Chyba parseru: %d\n", chyba);//vypise o jakou chybu jde ciste pro debugging
-            }
-        }
-
-    }
-
-   
-
-        free(vstup);
-    }
-
-
 }
-

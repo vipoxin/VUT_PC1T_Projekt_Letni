@@ -1,10 +1,8 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "mathcore.h"
-#include "parser.h"
-#include "input.h"
-#include "history.h"
+#include "include/mathcore.h"
+#include "include/parser.h"
 #include <cstring>
 
 
@@ -114,7 +112,7 @@ int funkce(char* vstup, int* i, double* vysledek) {
     int* k;
     int v = 0;
     k = &v;//pomocny index 
-    double j = 0;//pomocny index
+    // double j = 0;//pomocny index
     pi1();//incializujeme PI
     auto nactiHodnotu = [&](double* hodnota, char oddelovac) -> int {//lambda funkce 
         char pomocna[100] = {};//pomocne pole

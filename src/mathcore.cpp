@@ -1,11 +1,7 @@
 // funkcematematicke.cpp: Definuje vstupní bod pro aplikaci.
 //
 
-#include "stdio.h"//zakldni funkce
-struct komplexni {//definujeme strukturu pro komplexni cisla
-	double real;
-	double imag;
-};
+#include "include/mathcore.h"
 double nula = 0.0;
 double NAN1 = nula / nula;//definujeme si vlastni NaN
 double x1hodnota = 0;
@@ -402,10 +398,6 @@ void komplexnialodeleni(struct komplexni u, struct komplexni v, struct komplexni
 	}
 }
 
-struct goniometricky {
-	double r;
-	double phi;
-};
 
 // Prevod algebraickeho tvaru na goniometricky
 void komplexnigoniometricky(struct komplexni z, double* r, double* phi)

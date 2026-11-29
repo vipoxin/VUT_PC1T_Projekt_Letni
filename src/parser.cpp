@@ -3,8 +3,7 @@
 #include <stdio.h>
 #include <cstring>
 
-#include "mathcore.h"
-#include "pomoctparser.h"
+#include "include/pomoctparser.h"
 
 enum class Stav {//seznam konstant pouzivame pro overeni, ze zapis vyrazu je ve spravnem poradi (neni napr. *1+1***)
     OcekavaCislo,

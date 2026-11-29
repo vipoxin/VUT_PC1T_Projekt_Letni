@@ -7,7 +7,6 @@ all of the packages below are availible in MacOS via [Brew](brew.sh) and on Linu
 ```sh
 meson
 ninja
-gmp
 ```
 - [Meson/Ninja](https://mesonbuild.com/Getting-meson.html)
 - [GMP](https://gmplib.org/#DOWNLOAD)

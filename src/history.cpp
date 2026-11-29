@@ -1,7 +1,6 @@
 #include <cstdio>
-#include <iostream>
 
-void zapis(char* vstup, double* vysledek)
+void uloz_historii(char* vstup, double* vysledek)
 {
     FILE* f = fopen("historie.txt", "a");
 

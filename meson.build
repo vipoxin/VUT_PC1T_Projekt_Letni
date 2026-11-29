@@ -8,11 +8,11 @@ project(
 
 sources = []
 subdir('src')
-gmp = dependency('gmp')
+fmt_dep = dependency('fmt')
 executable(
         'projekt',
         'main.cpp',
         sources,
-        dependencies: [gmp],
+        dependencies: [fmt_dep],
 )
 meson.add_postconf_script('mv', 'compile_commands.json', meson.project_source_root())
