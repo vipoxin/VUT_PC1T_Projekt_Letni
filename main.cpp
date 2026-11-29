@@ -2,11 +2,13 @@
 #include "include/input.hpp" //vstup1(),pamet_nastav_posledni()
 #include "include/parser.h"  //hlavniretezec()
 #include "include/pomoctparser.h"
+#include <algorithm>
+#include <cctype>
 #include <fmt/color.h>
-#include <iostream>
 #include <map>
 #include <stdio.h>
 #include <stdlib.h>
+
 
 #define INF(x) fmt::println(fmt::fg(fmt::color::green), "OK: {}", x)
 #define ERR(x) fmt::println(fmt::fg(fmt::color::red), "ERR: {}", x)
@@ -194,6 +196,7 @@ int main()
                         ERR("Invalid character or input too long");
                         continue;
                 }
+                strip_spaces(&(*vstup));
 
                 if (vstup->starts_with("kvd")) {
                         int chyba = vysledekkvd(vstup->data(), v);
@@ -209,10 +212,10 @@ int main()
                         if (chyba == 0) {
                                 uloz_historii(radek->data(), vysledek);
                                 pamet_nastav_posledni(mem, *vysledek);
-                                printf("=%lf\n", *vysledek);
+                                printf("= %lf\n", *vysledek);
                         } else
                                 ERR(std::string("Parser has failed with error "
-                                                "number:") +
+                                                "number: ") +
                                     std::to_string(chyba));
                 }
         }

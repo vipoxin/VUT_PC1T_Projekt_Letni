@@ -17,7 +17,6 @@ std::optional<std::string> get_user_input()
         return text;
 }
 
-
 bool is_input_valid(std::string_view s)
 {
         constexpr std::string_view allowed = "+-*/^(),. ";
@@ -65,8 +64,8 @@ set_mem_named(i_pamet &mem, std::string dst, std::string src)
 {
         if (src.length() < 1 || dst.length() < 1)
                 return std::unexpected("No SRC or DST specified");
-        if (!std::ranges::all_of(src + dst,
-                                 [](unsigned char c) { return std::isupper(c); }))
+        if (!std::ranges::all_of(
+                src + dst, [&](unsigned char c) { return std::isupper(c); }))
                 return std::unexpected(
                     "Variable names are not capital"); // Ugly, but concise :3
         auto slot = mem.memory.find(src);
@@ -77,9 +76,14 @@ set_mem_named(i_pamet &mem, std::string dst, std::string src)
         return "Memory '" + dst + "' set";
 }
 
-
-
 void pamet_nastav_posledni(i_pamet &mem, double d)
 {
         mem.memory["ANS"] = d;
+}
+void strip_spaces(std::string *input)
+{
+    input->erase(std::remove_if(input->begin(), input->end(),
+                                [](unsigned char c) { return std::isspace(c); }),
+                 input->end());
+
 }

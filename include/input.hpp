@@ -18,3 +18,5 @@ i_walk_input_emplace_vars(const i_pamet &mem, std::string tmp);
 std::expected<std::string, std::string>set_mem_named(i_pamet &mem, std::string dst, std::string src);
 
 void pamet_nastav_posledni(i_pamet &mem, double d);
+
+void strip_spaces(std::string *);
