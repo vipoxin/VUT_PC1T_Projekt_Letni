@@ -32,22 +32,3 @@ void zapisKVD(char* vstup, double* v)
 
     fclose(f);
 }
-struct vysledek {
-    double r;
-    double phi;
-};
-void zapisgon(char* vstup, struct vysledek w)
-{
-    FILE* f = fopen("historie.txt", "a");
-
-    if (f == NULL) {
-        printf("Nepodarilo se otevrit soubor.");
-        return;
-    }
-
-    fprintf(f, "%s=", vstup);
-    fprintf(f, "%.15g(cos(%.15g) + i*sin(%.15g))\n",
-        w.r, w.phi, w.phi);
-
-    fclose(f);
-}
