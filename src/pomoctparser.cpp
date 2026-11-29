@@ -10,7 +10,7 @@
 
 double cisla(char* text, int* j) {
 
-    char cislap[100] = {};
+    char cislap[100] = {};//cislo musi mit max 100 desetinnich mist
     char* konec;
     int i = 0;
 
@@ -59,13 +59,13 @@ double cisla(char* text, int* j) {
 
     cislap[i] = '\0';
 
-    double x = strtod(cislap, &konec);
+    double x = strtod(cislap, &konec);//prevede pole charu na double
 
     return x;
 }
 
 char operatory(char* vstup, int* i) {
-
+    //kdyz narazíme na jeden z nalsedujicich operatoru ulozi ho do pole charu
     if (vstup[*i] == '+' || vstup[*i] == '-' ||
         vstup[*i] == '*' || vstup[*i] == '/' ||
         vstup[*i] == '^') {
@@ -92,14 +92,14 @@ int nactiArgument(char* vstup, int* i, char* cil, int* pocet) {
             break;
 
         if (znak == '(')
-            hloubka++;
+            hloubka++;//kontoluje zavorky
         else if (znak == ')')
             hloubka--;
 
-        if (*pocet >= 99)
+        if (*pocet >= 99)//omezeni poctu
             return 2;
 
-        cil[(*pocet)++] = znak;
+        cil[(*pocet)++] = znak;//ulozi do noveho pole
         (*i)++;
     }
 
@@ -107,42 +107,41 @@ int nactiArgument(char* vstup, int* i, char* cil, int* pocet) {
 }
 
 int funkce(char* vstup, int* i, double* vysledek) {
-    char pomocna[100] = {};
-    double* vysledek1;
+    char pomocna[100] = {};//pomocne pole
+    double* vysledek1;//uklada se mezi vysledek
     double g = 0;
     vysledek1 = &g;
     int* k;
     int v = 0;
-    k = &v;
-    double j = 0;
-    pi1();
-    printf("TEXT: [%s]\n", vstup + *i);
-    printf("INDEX: %d\n", *i);
-    printf("POROVNANI: %d\n", strncmp(vstup + *i, "ftok", 4));
-    auto nactiHodnotu = [&](double* hodnota, char oddelovac) -> int {
-        char pomocna[100] = {};
-        int pocet = 0;
+    k = &v;//pomocny index 
+    double j = 0;//pomocny index
+    pi1();//incializujeme PI
+    auto nactiHodnotu = [&](double* hodnota, char oddelovac) -> int {//lambda funkce 
+        char pomocna[100] = {};//pomocne pole
+        int pocet = 0;//index
 
         int chyba = nactiArgument(vstup, i, pomocna, &pocet);
         if (chyba != 0)
             return chyba;
 
-        pomocna[pocet] = '\0';
+        pomocna[pocet] = '\0';//
 
         if (vstup[*i] != oddelovac)
             return 1;
 
         int pozice = 0;
-        chyba = hlavniretezec(pomocna, &pozice, hodnota);
+        chyba = hlavniretezec(pomocna, &pozice, hodnota);//vypocita vstup
 
-        if (chyba != 0)
+        if (chyba != 0)//zkontroluje jestli nedoslo k chybe
             return chyba;
 
         (*i)++;
         return 0;
         };
 
-   
+   //obecne: prvne porovname jestli uzivatel zapsal jednu z funkci ktera je podporovana. Nasledne posuneme index o jedna a nacteme argument
+   //pridas \n nasledne zavorame hlavniretezec ktery vnitrek funkce vypocita a nasledne zavora danou funkci a ulozi vysledek.
+   // funkce kde se postup meni popisu zvlast
 
  
     
@@ -273,7 +272,7 @@ int funkce(char* vstup, int* i, double* vysledek) {
         return 0;
 
 
-    }if (strncmp(vstup + *i, "sqrt", 4) == 0) {
+    }if (strncmp(vstup + *i, "sqrt", 4) == 0) {// meni se akorat to ze jsou jsou dva vstupy
         (*i) += 4;
         char pomoc1[100] = {};
         int k = 0;
@@ -345,7 +344,7 @@ int funkce(char* vstup, int* i, double* vysledek) {
 
     // Logaritmus o libovolném základu: log(x,y)
 
-    if (strncmp(vstup + *i, "logx", 4) == 0) {
+    if (strncmp(vstup + *i, "logx", 4) == 0) {//to stejny akorat dva vstupy
         *i += 4;
 
         if (vstup[*i] != '(')
@@ -712,7 +711,7 @@ int funkce(char* vstup, int* i, double* vysledek) {
 
 
 
-    if (strncmp(vstup + *i, "mod", 3) == 0) {
+    if (strncmp(vstup + *i, "mod", 3) == 0) {//to stejny akorat dva vstupy
         (*i) += 3;
         char pomoc1[100] = {};
         int k = 0;
@@ -746,7 +745,9 @@ int funkce(char* vstup, int* i, double* vysledek) {
 
         return 0;
     }// Komplexni scitani
-
+    //vypocet pro komplexni cisla je odlisni. vypocitaji se samostatne vsechny 4 hodnoty nasledne se nahraji do struktury a nasledne
+    //nasledne se zavola matematickou funkci a vypocita se a vypise vysledek
+    
     if (strncmp(vstup + *i, "komplexsci", 10) == 0) {
 
         *i += 10;
@@ -907,6 +908,7 @@ int funkce(char* vstup, int* i, double* vysledek) {
 
 
     // Goniometricke scitani
+    // gonimetricky zapis funguje stejne jako algebraicky akorat nahravame jen dve hodnoty
 
     if (strncmp(vstup + *i, "komgsci", 7) == 0) {
 
@@ -938,7 +940,6 @@ int funkce(char* vstup, int* i, double* vysledek) {
         gonioscitani(r, z, &w);
 
         printf("|%lf|(sin%lfi + isin%lf)\n", w.r, w.phi, w.phi);
-
         return 0;
     }
 
@@ -1035,7 +1036,6 @@ int funkce(char* vstup, int* i, double* vysledek) {
 
         chyba = nactiHodnotu(&b, ',');
         if (chyba != 0) return chyba;
-
         chyba = nactiHodnotu(&c, ',');
         if (chyba != 0) return chyba;
 
@@ -1053,7 +1053,7 @@ int funkce(char* vstup, int* i, double* vysledek) {
         return 0;
     }
 
-
+    //prevody funguji na stejnem principu jako vsechny predesle komplexni operace z komplexni cisly
     // Prevod goniometrickeho tvaru na komplexni
 
     if (strncmp(vstup + *i, "goitokomp", 9) == 0) {
@@ -1142,82 +1142,56 @@ int funkce(char* vstup, int* i, double* vysledek) {
     return 3;
 };
  
-double vypocet(double* r, char* o, int pocet) {
+// obecny princip je:do funkce se nhrajou dve pole jedna realna cisla a druhy operatory a treti pocet cisel
+// Vezmeme posledni operator a podle priority ho nahradime. Cisla v okoli nahradime take viz. popis v codu.
+double vypocet(double* r, char* o, int k) {
 
-    if (pocet < 0)
-        return NAN1;
+    // Mocniny zprava doleva
+    for (int i2 = k - 1; i2 >= 0; i2--) {
 
-    // 1. Mocniny zprava doleva
-    for (int i = pocet - 1; i >= 0; i--) {
-
-        if (o[i] == '^') {
-
-            r[i] = mocnina(r[i], r[i + 1]);
-
-            for (int j = i + 1; j < pocet; j++) {
-                r[j] = r[j + 1];
-            }
-
-            for (int j = i; j < pocet - 1; j++) {
-                o[j] = o[j + 1];
-            }
-
-            pocet--;
+        if (o[i2] == '^') {//kdyz narazi na ^ 
+            r[i2] = celomocneni(r[i2], r[i2 + 1]);//ulozi na do pole cisel na misto prvniho cisla vysledek a na druhy 1
+            o[i2] = '*';//zmeny ^ za *
+            r[i2 + 1] = 1;
         }
     }
 
-    // 2. Násobení a dělení
-    int i = 0;
+    // Násobení a dělení zleva doprava
+    for (int i2 = 0; i2 < k; i2++) {//stejny princip jak o mocneni
 
-    while (i < pocet) {
-
-        if (o[i] != '*' && o[i] != '/') {
-            i++;
-            continue;
+        if (o[i2] == '*') {
+            r[i2] = krat(r[i2], r[i2 + 1]);
+            o[i2] = '+';
+            r[i2 + 1] = 0;
         }
+        else if (o[i2] == '/') {
 
-        if (o[i] == '*') {
-            r[i] = krat(r[i], r[i + 1]);
-        }
-        else {
-            if (r[i + 1] == 0)
+            if (r[i2 + 1] == 0)
                 return NAN1;
 
-            r[i] = deleno(r[i], r[i + 1]);
-        }
-
-        for (int j = i + 1; j < pocet; j++) {
-            r[j] = r[j + 1];
-        }
-
-        for (int j = i; j < pocet - 1; j++) {
-            o[j] = o[j + 1];
-        }
-
-        pocet--;
-    }
-
-    // 3. Sčítání a odčítání
-    double vysledek = r[0];
-
-    for (int i = 0; i < pocet; i++) {
-
-        if (o[i] == '+') {
-            vysledek = plus(vysledek, r[i + 1]);
-        }
-        else if (o[i] == '-') {
-            vysledek -= r[i + 1];
-        }
-        else {
-            return NAN1;
+            r[i2] = deleno(r[i2], r[i2 + 1]);
+            o[i2] = '+';
+            r[i2 + 1] = 0;
         }
     }
 
-    return vysledek;
+    // Sčítání a odčítání
+    for (int i2 = 0; i2 < k; i2++) {//uz neprepisujeme znaminka vyjde nam na konci cislo
+
+        if (o[i2] == '+') {
+            r[i2 + 1] = plus(r[i2], r[i2 + 1]);
+        }
+        else if (o[i2] == '-') {
+            r[i2 + 1] = r[i2] - r[i2 + 1];
+        }
+    }
+
+    return r[k];
 }
 
-int vysledekkvd(char* vstup, double v[4]) {
-    char pomocna[100] = {};
+
+int vysledekkvd(char* vstup, double v[4]) {//vzhledem ze kvd rovnice muze vratit ruzny pocet vystupu je samostatne
+    char pomocna[100] = {};                //princip je stejny jako vsech ostatnich funkci
     int l = 0;
     int* i = &l;
 
@@ -1327,3 +1301,4 @@ int vysledekkvd(char* vstup, double v[4]) {
 
     return 1;
 }
+
